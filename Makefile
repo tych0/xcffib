@@ -78,8 +78,8 @@ else
 	echo "Release v${ver}" > /tmp/xcffib.releasemsg
 	git commit -a -S -s --allow-empty-message -t /tmp/xcffib.releasemsg
 	git tag v${ver}
-	uv run python3 -m build --sdist
-	twine upload dist/xcffib-${ver}.tar.gz
+	uv run python3 -m build
+	twine upload dist/xcffib-${ver}.tar.gz dist/xcffib-${ver}-py3-none-any.whl
 	cabal sdist
 	cabal upload --publish dist-newstyle/sdist/xcffib-${ver}.tar.gz
 	@echo "remember to push the tag!!!"
